@@ -57,12 +57,16 @@ their listings and production-access answers produced by the two Play skills her
 
 ## Install
 
-Skills live in `~/.claude/skills/`. Symlink the ones you want:
+Skills live in `~/.claude/skills/`. Clone the repo and link them all:
 
 ```bash
 git clone git@github.com:iam-amanxz/ai.git
-ln -s "$PWD/ai/skills/roundtable" ~/.claude/skills/roundtable
+./ai/link-skills.sh            # or --dry-run to preview
 ```
+
+The script resolves paths from its own location, so it works from any directory. Run it
+again after moving the repo to repoint every link. It only replaces symlinks: a real
+file or directory with a skill's name is reported and left alone.
 
 Then invoke by name — `/roundtable`, `/doc-hygiene` — or just describe the task and let
 the agent match on the skill's `description`.
