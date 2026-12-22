@@ -37,10 +37,33 @@ Sequence matters because earlier answers reshape later questions. Order so that:
 
 Each message contains a single question and then stops. Never batch, never sneak a "and also..." onto the end. Each question turn should include:
 
-- **The question**, stated plainly.
-- **Why it matters** — one short line, only if it isn't obvious. Skip it when the stakes are self-evident.
-- **The choices** — 2–4 concrete options when the decision is discrete; an open prompt when it's genuinely open-ended.
+- **The situation**, in plain words: what this is about, what happens today, and what the rule, the request or the
+  problem says should happen. Assume the reader has not seen your research, your notes or the last twenty messages.
+- **A concrete example** with real numbers or a real case ("a module with 50 students: today the second marker
+  looks at 10 pieces; the policy wants 15"). One example does more than three paragraphs of explanation.
+- **The question**, stated plainly, as a person would ask it across a desk.
+- **The choices** — 2–4 concrete options when the decision is discrete; an open prompt when it's genuinely
+  open-ended. Each option says what it means **in practice**: who does what differently, what the person would
+  see, what it costs. Not just its label.
 - **Your recommendation**, clearly labeled, with a one-line rationale. Pick the option you'd choose and say why in a sentence.
+
+### 3a. Write for a person, not a spec
+
+The user is deciding, so they need to understand — not decode. Questions that read like a diff or a ticket
+("Moderation (P3.2 §4.2) should use the cohort bands; the examiner sample (BK §9.2.3) should be 10% or 10, max 30.
+Which verdict?") fail even when every fact in them is right.
+
+- **Lead with meaning, not references.** Section numbers, IDs, file paths and codes go *after* the plain sentence,
+  in brackets or a "Sources" line, never in place of it. "The marking policy says…" before "(P3.2 §4.2)".
+- **Spell out every term and abbreviation the first time** in this question, even if you used it before. Name the
+  people involved by their role ("the External Examiner, the outside academic who checks our marking").
+- **Say why it matters to them**: who is affected, what goes wrong if it stays as it is, how often.
+- **No shorthand or labels you invented** ("verdict", "QA-01", "Fix/Design") unless the user defined them; if you
+  use one, say what it means in this question.
+- **Read it back as the user.** If someone who walked in cold couldn't answer it, rewrite it.
+
+A choice tool's dialog may hide everything else you wrote, so the question inside the tool must stand on its own in
+the same plain language — or put the context in your message and ask in plain text.
 
 Then wait. Do **not** act on the recommendation. The user chose to make each call explicitly, so hold for their answer even when your recommendation feels obvious. The recommendation removes the burden of generating an answer from scratch; it does not remove the decision.
 
@@ -74,6 +97,24 @@ If the user says something like "just use your best judgment" or "go with your r
 > - One file per section
 >
 > *My recommendation: single combined file — easier to share and most tools handle it fine. But one-per-section is better if you'll edit sections independently.*
+
+**Bad — robotic, all references and no meaning:**
+
+> QA-01: sample sizes are swapped. Moderation (P3.2 §4.2) should use the cohort bands; the examiner sample
+> (BK §9.2.3) should be 10% or 10, max 30. Which verdict?
+
+**Good — the same question, for a person:**
+
+> After a module is marked, two checks happen on a handful of scripts: a second lecturer re-marks some to make sure
+> the marking is fair, and the External Examiner (the outside academic LJMU appoints) looks at some to confirm our
+> standards. The policies say how many scripts each check takes — and the system has the two numbers the wrong way
+> round. For a module of 50 students, the second marker looks at 10 scripts when the policy wants 15. For a module
+> of 400, the examiner is sent all 400 when the policy caps it at 30.
+>
+> Do we fix the numbers and keep the two checks as they are, or rebuild it as three separate checks the way the
+> policies describe?
+>
+> *My recommendation: fix the numbers — small change, no extra work for lecturers.*
 
 **Bad — batching and proceeding without waiting:**
 
